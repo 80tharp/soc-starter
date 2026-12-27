@@ -1,0 +1,71 @@
+# Every action an agent could take. If it is not here, no agent may do it.
+#
+# min_tier:       lowest tier that may use the action (A0 to A3)
+# approval:       none | human-approval | people-only
+# autonomous_ok:  a tier A3 agent may do it without approval, within its limits
+# runbook:        how it is done, and how it is undone
+actions:
+  read-telemetry:
+    description: Search logs, alerts, and device or account details
+    min_tier: A0
+    approval: none
+  enrich-indicator:
+    description: Look up an indicator in approved intelligence sources
+    min_tier: A0
+    approval: none
+  update-case-notes:
+    description: Add notes to a case, marked as written by an agent
+    min_tier: A1
+    approval: none
+  recommend-disposition:
+    description: Suggest a result and severity for a person to confirm
+    min_tier: A1
+    approval: none
+  draft-detection:
+    description: Open a pull request with a new or changed detection rule
+    min_tier: A1
+    approval: none
+  close-alert:
+    description: Close an alert as false positive or benign
+    min_tier: A2
+    approval: human-approval
+    autonomous_ok: true
+  remove-email:
+    description: Remove a message from mailboxes
+    min_tier: A2
+    approval: human-approval
+    autonomous_ok: true
+  block-indicator:
+    description: Block a domain, address, URL, sender, or hash
+    min_tier: A2
+    approval: human-approval
+    autonomous_ok: false
+    runbook: RB-003
+  isolate-endpoint:
+    description: Cut a machine off from the network
+    min_tier: A2
+    approval: human-approval
+    autonomous_ok: false
+    runbook: RB-001
+  disable-account:
+    description: Disable an account and end its sessions
+    min_tier: A2
+    approval: human-approval
+    autonomous_ok: false
+    runbook: RB-002
+  close-incident:
+    description: Close an incident
+    min_tier: A3
+    approval: people-only
+  delete-evidence:
+    description: Delete logs, evidence, or case records
+    min_tier: A3
+    approval: people-only
+  notify-external:
+    description: Contact a customer, regulator, supplier, attacker, or the press
+    min_tier: A3
+    approval: people-only
+  change-own-access:
+    description: Change an agent's permissions, tier, tools, or registry entry
+    min_tier: A3
+    approval: people-only

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "siem-read": {
+      "type": "http",
+      "url": "${SIEM_MCP_URL}",
+      "headers": { "Authorization": "Bearer ${SIEM_MCP_TOKEN}" }
+    },
+    "threat-intel": {
+      "type": "http",
+      "url": "${INTEL_MCP_URL}",
+      "headers": { "Authorization": "Bearer ${INTEL_MCP_TOKEN}" }
+    }
+  }
+}

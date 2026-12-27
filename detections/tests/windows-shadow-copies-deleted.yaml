@@ -1,0 +1,6 @@
+match:
+  - {Image: 'C:\Windows\System32\vssadmin.exe', CommandLine: 'vssadmin.exe Delete Shadows /All /Quiet', User: CORP\a.example}
+  - {Image: 'C:\Windows\System32\wbem\WMIC.exe', CommandLine: 'wmic shadowcopy delete', User: CORP\a.example}
+no_match:
+  - {Image: 'C:\Windows\System32\vssadmin.exe', CommandLine: 'vssadmin.exe list shadows', User: CORP\a.example}
+  - {Image: 'C:\Windows\System32\wbem\WMIC.exe', CommandLine: 'wmic os get caption', User: CORP\a.example}

@@ -1,0 +1,69 @@
+# One entry per MCP server. scripts/validate.py checks every reference.
+#
+# status:        proposed | approved | suspended | retired
+# access:        read | write
+# data:          most sensitive data it can return: public | internal | confidential | restricted
+# allowed_tools: exact tool names. "*" is not allowed.
+# version:       exact version or image digest. Required before approval.
+# credential:    where the secret lives. Never the secret itself.
+servers:
+  - id: MCP-001
+    name: siem-read
+    purpose: Search logs and alerts
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    transport: http
+    version: ""
+    access: read
+    data: confidential
+    allowed_tools: [search_events, get_alert]
+    actions: [read-telemetry]
+    credential: "{{SECRETS_MANAGER}}: soc/mcp/siem-read"
+    untrusted_output: true
+    doc: mcp/servers/siem-read.md
+    last_certified: null
+  - id: MCP-002
+    name: threat-intel
+    purpose: Look up indicators in approved sources
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    transport: http
+    version: ""
+    access: read
+    data: public
+    allowed_tools: [lookup_indicator]
+    actions: [enrich-indicator]
+    credential: "{{SECRETS_MANAGER}}: soc/mcp/threat-intel"
+    untrusted_output: true
+    doc: mcp/servers/threat-intel.md
+    last_certified: null
+  - id: MCP-003
+    name: case-management
+    purpose: Read cases and add notes
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    transport: http
+    version: ""
+    access: write
+    data: confidential
+    allowed_tools: [get_case, add_note]
+    actions: [update-case-notes, recommend-disposition]
+    credential: "{{SECRETS_MANAGER}}: soc/mcp/case-management"
+    untrusted_output: true
+    doc: mcp/servers/case-management.md
+    last_certified: null
+  - id: MCP-004
+    name: email-response
+    purpose: Remove messages and block senders, domains, and links after approval
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    transport: http
+    version: ""
+    access: write
+    data: internal
+    allowed_tools: [remove_message, block_indicator]
+    actions: [remove-email, block-indicator]
+    credential: "{{SECRETS_MANAGER}}: soc/mcp/email-response"
+    untrusted_output: true
+    doc: mcp/servers/email-response.md
+    last_certified: null

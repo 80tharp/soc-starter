@@ -1,0 +1,5 @@
+jsonschema==4.26.0
+pre-commit==4.7.0
+pytest==9.2.0
+PyYAML==6.0.5
+sigma-cli==4.2.0

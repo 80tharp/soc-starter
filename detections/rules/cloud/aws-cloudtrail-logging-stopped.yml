@@ -1,0 +1,26 @@
+title: AWS CloudTrail Logging Stopped
+id: 1c198b7f-fd6a-4047-a490-7ee91dfc01b6
+status: experimental
+description: Detects a successful call that stops or deletes a CloudTrail trail, which removes the record of later activity.
+references:
+    - https://attack.mitre.org/techniques/T1685/002/
+author: SOC starter
+date: 2026-12-26
+tags:
+    - attack.defense-impairment
+    - attack.t1685.002
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: cloudtrail.amazonaws.com
+        eventName:
+            - 'StopLogging'
+            - 'DeleteTrail'
+    filter_failed:
+        errorCode|exists: true
+    condition: selection and not filter_failed
+falsepositives:
+    - Planned removal of a trail by the cloud team as part of a recorded change
+level: high

@@ -1,0 +1,41 @@
+# Company values, used once by scripts/placeholders.py
+org-values.yaml
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+*.jks
+id_rsa*
+id_ed25519*
+
+# Evidence and malware. See docs/data-classification.md
+*.pcap
+*.pcapng
+*.evtx
+*.dmp
+*.mem
+*.vmem
+*.raw
+*.e01
+*.E01
+*.dd
+*.vmdk
+*.eml
+*.msg
+*.pst
+*.ost
+/evidence/
+/cases/
+
+# Local tools
+.venv/
+__pycache__/
+.pytest_cache/
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store

@@ -1,0 +1,15 @@
+# Inventory of the logs you have, and of the ones you know you are missing.
+#
+# status:   planned | onboarding | active | broken | not-available
+# priority: 1 (first) to 3
+sources:
+  - {id: LS-001, name: Windows Security log, owner: "{{IT_CONTACT}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 4h, notes: Domain controllers first}
+  - {id: LS-002, name: Endpoint process activity, owner: "{{SOC_LEAD}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: "From {{EDR}}"}
+  - {id: LS-003, name: Identity provider sign-ins and changes, owner: "{{IT_CONTACT}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 1h, notes: "From {{IDENTITY_PROVIDER}}"}
+  - {id: LS-004, name: Email and collaboration audit log, owner: "{{IT_CONTACT}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 4h, notes: "From {{EMAIL_PLATFORM}}"}
+  - {id: LS-005, name: Cloud audit trail, owner: "{{IT_CONTACT}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 1h, notes: One entry per cloud provider}
+  - {id: LS-006, name: VPN and remote access, owner: "{{IT_CONTACT}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 4h, notes: ""}
+  - {id: LS-007, name: DNS and web proxy, owner: "{{IT_CONTACT}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 4h, notes: ""}
+  - {id: LS-008, name: Firewall, owner: "{{IT_CONTACT}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 1h, notes: ""}
+  - {id: LS-009, name: AI agent and MCP activity, owner: "{{SOC_LEAD}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: Needed before any agent goes active}
+  - {id: LS-010, name: Git platform audit log, owner: "{{SOC_LEAD}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: Includes access to this repository}

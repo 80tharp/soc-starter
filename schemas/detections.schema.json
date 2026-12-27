@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "detections/catalog.yaml",
+  "type": "object",
+  "required": ["rules"],
+  "additionalProperties": false,
+  "properties": {
+    "rules": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["rule", "id", "state", "owner", "log_source", "playbook"],
+        "additionalProperties": false,
+        "properties": {
+          "rule": { "type": "string", "pattern": "\\.yml$" },
+          "id": { "type": "string" },
+          "state": { "enum": ["proposed", "silent", "alerting", "retired"] },
+          "owner": { "type": "string", "minLength": 1 },
+          "log_source": { "type": "string", "pattern": "^LS-[0-9]{3}$" },
+          "playbook": { "type": "string", "pattern": "^PB-[0-9]{3}$" }
+        }
+      }
+    }
+  }
+}

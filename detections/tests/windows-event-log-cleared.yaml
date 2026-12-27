@@ -1,0 +1,5 @@
+match:
+  - {EventID: 1102, Provider_Name: Microsoft-Windows-Eventlog, Computer: wks-0001.corp.example}
+no_match:
+  - {EventID: 1100, Provider_Name: Microsoft-Windows-Eventlog, Computer: wks-0001.corp.example}
+  - {EventID: 4624, Provider_Name: Microsoft-Windows-Security-Auditing, Computer: wks-0001.corp.example}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "detections/log-sources.yaml",
+  "type": "object",
+  "required": ["sources"],
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "owner", "status", "priority", "retention", "silent_after", "notes"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^LS-[0-9]{3}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["planned", "onboarding", "active", "broken", "not-available"] },
+          "priority": { "enum": [1, 2, 3] },
+          "retention": { "type": "string" },
+          "silent_after": { "type": "string", "pattern": "^[0-9]+[mhd]$" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

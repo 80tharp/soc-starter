@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metadata at the top of a document",
+  "type": "object",
+  "required": ["id", "title", "type", "status", "owner", "last_reviewed", "review_cycle_days", "classification"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^(PRG|POL|PB|APB|RB|HNT|INT|TRN)-[0-9]{3}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "type": { "enum": ["program", "policy", "people-playbook", "agent-playbook", "runbook", "hunt", "intel", "training"] },
+    "status": { "enum": ["template", "draft", "approved", "retired"] },
+    "owner": { "type": "string", "minLength": 1 },
+    "last_reviewed": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "review_cycle_days": { "type": "integer", "minimum": 1, "maximum": 730 },
+    "classification": { "enum": ["public", "internal", "confidential"] },
+    "attack": { "type": "array", "items": { "type": "string" } },
+    "runbooks": { "type": "array", "items": { "type": "string" } },
+    "parent": { "type": "string" },
+    "agent": { "type": "string" },
+    "actions": { "type": "array", "items": { "type": "string" } },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "reversible": { "type": ["boolean", "null"] },
+    "outcome": { "enum": ["not-started", "in-progress", "found", "not-found", "inconclusive"] }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "people-playbook" } } }, "then": { "required": ["attack", "runbooks"] } },
+    { "if": { "properties": { "type": { "const": "agent-playbook" } } }, "then": { "required": ["parent", "agent", "actions", "skills"] } }
+  ]
+}

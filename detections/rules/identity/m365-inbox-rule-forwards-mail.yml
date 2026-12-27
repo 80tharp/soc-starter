@@ -1,0 +1,29 @@
+title: Microsoft 365 Inbox Rule Forwards Mail
+id: ab71b313-22fb-4a51-98dd-1008e849defb
+status: experimental
+description: Detects a new or changed inbox rule that forwards or redirects mail. Attackers use these rules to keep reading a mailbox after a password reset.
+references:
+    - https://attack.mitre.org/techniques/T1114/003/
+author: SOC starter
+date: 2026-12-26
+tags:
+    - attack.collection
+    - attack.t1114.003
+logsource:
+    product: m365
+    service: exchange
+    definition: Unified audit log. Parameters is expected as text. Check how your SIEM stores it.
+detection:
+    selection_operation:
+        Operation:
+            - 'New-InboxRule'
+            - 'Set-InboxRule'
+    selection_forward:
+        Parameters|contains:
+            - 'ForwardTo'
+            - 'ForwardAsAttachmentTo'
+            - 'RedirectTo'
+    condition: all of selection_*
+falsepositives:
+    - People who forward mail to a shared mailbox. Check whether the target is internal.
+level: medium

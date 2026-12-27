@@ -1,0 +1,16 @@
+# The last matching line wins. Create these teams before you require code owner review.
+*                    @{{GIT_ORG}}/soc-leads
+/detections/         @{{GIT_ORG}}/detection-engineers
+/hunts/              @{{GIT_ORG}}/detection-engineers
+/playbooks/people/   @{{GIT_ORG}}/soc-analysts
+/runbooks/           @{{GIT_ORG}}/soc-analysts
+
+# These decide what agents may do, so the SOC lead always reviews them.
+/playbooks/agents/   @{{GIT_ORG}}/soc-leads
+/agents/             @{{GIT_ORG}}/soc-leads
+/mcp/                @{{GIT_ORG}}/soc-leads
+/skills/             @{{GIT_ORG}}/soc-leads
+/policies/           @{{GIT_ORG}}/soc-leads
+/scripts/            @{{GIT_ORG}}/soc-leads
+/.github/            @{{GIT_ORG}}/soc-leads
+/AGENTS.md           @{{GIT_ORG}}/soc-leads

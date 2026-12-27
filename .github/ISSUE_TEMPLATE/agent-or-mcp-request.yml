@@ -1,0 +1,20 @@
+name: Agent or MCP server request
+description: Ask for a new agent, a new tool connection, or more access
+labels: [agents]
+body:
+  - type: textarea
+    id: task
+    attributes: {label: What task should it do?, description: Name the playbook step it takes over.}
+    validations: {required: true}
+  - type: dropdown
+    id: access
+    attributes: {label: Most access it needs, options: [Read only, Write notes, Change something after approval, Change something without approval]}
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes: {label: Who will be accountable for it?}
+    validations: {required: true}
+  - type: textarea
+    id: failure
+    attributes: {label: What is the worst thing it could do if it were tricked?}
+    validations: {required: true}

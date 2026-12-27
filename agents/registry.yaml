@@ -1,0 +1,33 @@
+# One entry per agent. scripts/validate.py checks every reference.
+#
+# status: proposed | shadow | active | suspended | retired
+# limits: required at tier A3. State the scope and the maximum number of actions.
+agents:
+  - id: AGT-001
+    name: phishing-triage
+    purpose: Triage reported email, and prepare removal and blocks for approval
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    tier: A2
+    identity: svc-agent-phishing      # its own account, never a person's
+    model: ""                         # exact model and version, set before shadow
+    playbooks: [APB-001]
+    skills: [alert-triage, ioc-enrichment]
+    actions: [read-telemetry, enrich-indicator, update-case-notes, recommend-disposition, remove-email, block-indicator]
+    mcp_servers: [MCP-001, MCP-002, MCP-003, MCP-004]
+    evals: agents/evals/phishing-triage.yaml
+    last_certified: null
+  - id: AGT-002
+    name: endpoint-triage
+    purpose: Triage endpoint alerts, read-only
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    tier: A1
+    identity: svc-agent-endpoint
+    model: ""
+    playbooks: [APB-002]
+    skills: [alert-triage, ioc-enrichment, incident-timeline]
+    actions: [read-telemetry, enrich-indicator, update-case-notes, recommend-disposition]
+    mcp_servers: [MCP-001, MCP-002, MCP-003]
+    evals: agents/evals/endpoint-triage.yaml
+    last_certified: null

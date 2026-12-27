@@ -1,0 +1,16 @@
+name: Tuning request
+description: Report a noisy rule or one that missed something
+labels: [detection, tuning]
+body:
+  - type: input
+    id: rule
+    attributes: {label: Rule, placeholder: endpoint/windows-event-log-cleared.yml}
+    validations: {required: true}
+  - type: dropdown
+    id: problem
+    attributes: {label: Problem, options: [Too many false positives, Missed real activity, Wrong severity, Unclear alert]}
+    validations: {required: true}
+  - type: textarea
+    id: example
+    attributes: {label: What happened?, description: Use invented names. Give the case number for the real details.}
+    validations: {required: true}

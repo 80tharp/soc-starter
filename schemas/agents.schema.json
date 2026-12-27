@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agents/registry.yaml",
+  "type": "object",
+  "required": ["agents"],
+  "additionalProperties": false,
+  "properties": {
+    "agents": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "purpose", "owner", "status", "tier", "identity", "model", "playbooks", "skills", "actions", "mcp_servers", "evals", "last_certified"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^AGT-[0-9]{3}$" },
+          "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "purpose": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["proposed", "shadow", "active", "suspended", "retired"] },
+          "tier": { "enum": ["A0", "A1", "A2", "A3"] },
+          "identity": { "type": "string", "minLength": 1 },
+          "model": { "type": "string" },
+          "playbooks": { "type": "array", "items": { "type": "string" } },
+          "skills": { "type": "array", "items": { "type": "string" } },
+          "actions": { "type": "array", "items": { "type": "string" } },
+          "mcp_servers": { "type": "array", "items": { "type": "string" } },
+          "evals": { "type": "string" },
+          "limits": { "type": "string", "minLength": 1 },
+          "last_certified": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        },
+        "if": { "properties": { "tier": { "const": "A3" } } },
+        "then": { "required": ["limits"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+title: Windows Security Event Log Cleared
+id: da0c5ba3-51b6-4b76-8d16-565b6877fee6
+status: experimental
+description: Detects that the Windows Security log was cleared. Attackers do this to hide earlier activity.
+references:
+    - https://attack.mitre.org/techniques/T1685/005/
+author: SOC starter
+date: 2026-12-26
+tags:
+    - attack.defense-impairment
+    - attack.t1685.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+        Provider_Name: Microsoft-Windows-Eventlog
+    condition: selection
+falsepositives:
+    - Imaging or rebuilding a machine as part of a recorded change
+level: high

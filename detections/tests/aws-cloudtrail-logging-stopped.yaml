@@ -1,0 +1,5 @@
+match:
+  - {eventSource: cloudtrail.amazonaws.com, eventName: StopLogging, awsRegion: us-east-1, sourceIPAddress: 203.0.113.10}
+no_match:
+  - {eventSource: cloudtrail.amazonaws.com, eventName: StopLogging, errorCode: AccessDenied, sourceIPAddress: 203.0.113.10}
+  - {eventSource: cloudtrail.amazonaws.com, eventName: DescribeTrails, sourceIPAddress: 203.0.113.10}

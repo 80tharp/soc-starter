@@ -1,0 +1,10 @@
+# Sources that people and agents may use for lookups.
+#
+# type:         feed | lookup | reports | sharing-group
+# sends_data:   what leaves the company when you use it
+# agent_use:    whether agents may query it
+sources:
+  - {name: CISA Known Exploited Vulnerabilities, type: feed, url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", reliability: high, sends_data: nothing, agent_use: true}
+  - {name: MITRE ATT&CK, type: reports, url: "https://attack.mitre.org", reliability: high, sends_data: nothing, agent_use: true}
+  - {name: Industry sharing group, type: sharing-group, url: "", reliability: high, sends_data: What you choose to share, agent_use: false}
+  - {name: Indicator reputation service, type: lookup, url: "", reliability: medium, sends_data: The indicator that you look up, agent_use: true}

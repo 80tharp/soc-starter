@@ -1,0 +1,6 @@
+match:
+  - {Operation: New-InboxRule, UserId: a.example@corp.example, Parameters: '[{"Name":"ForwardTo","Value":"someone@mail.example"}]'}
+  - {Operation: Set-InboxRule, UserId: a.example@corp.example, Parameters: '[{"Name":"RedirectTo","Value":"someone@mail.example"}]'}
+no_match:
+  - {Operation: New-InboxRule, UserId: a.example@corp.example, Parameters: '[{"Name":"MoveToFolder","Value":"Newsletters"}]'}
+  - {Operation: MailItemsAccessed, UserId: a.example@corp.example, Parameters: '[]'}

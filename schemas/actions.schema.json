@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agents/action-catalog.yaml",
+  "type": "object",
+  "required": ["actions"],
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z]+(-[a-z]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description", "min_tier", "approval"],
+        "additionalProperties": false,
+        "properties": {
+          "description": { "type": "string" },
+          "min_tier": { "enum": ["A0", "A1", "A2", "A3"] },
+          "approval": { "enum": ["none", "human-approval", "people-only"] },
+          "autonomous_ok": { "type": "boolean" },
+          "runbook": { "type": "string" }
+        }
+      }
+    }
+  }
+}

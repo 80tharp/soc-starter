@@ -1,0 +1,29 @@
+title: Volume Shadow Copies Deleted
+id: 2cdd205c-f0fd-49dc-a821-d0bd76e3f2f8
+status: experimental
+description: Detects deletion of Windows shadow copies. Ransomware often does this just before it encrypts files.
+references:
+    - https://attack.mitre.org/techniques/T1490/
+author: SOC starter
+date: 2026-12-26
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_vssadmin:
+        Image|endswith: '\vssadmin.exe'
+        CommandLine|contains|all:
+            - 'delete'
+            - 'shadows'
+    selection_wmic:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all:
+            - 'shadowcopy'
+            - 'delete'
+    condition: 1 of selection_*
+falsepositives:
+    - Backup software that manages its own shadow copies. Exclude by parent process and account together.
+level: critical

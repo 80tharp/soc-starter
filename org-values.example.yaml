@@ -1,0 +1,35 @@
+# Copy to org-values.yaml (ignored by Git), fill in, then run:
+#   python scripts/placeholders.py fill          (preview)
+#   python scripts/placeholders.py fill --write  (apply)
+# Blank values are skipped. Never put a secret in here.
+
+# Organization
+ORG_NAME: ""             # Example Corp
+GIT_ORG: ""              # Git organization or group, used in CODEOWNERS
+
+# People and contacts. Prefer roles and shared mailboxes to names.
+SOC_LEAD: ""
+CISO: ""
+LEGAL_CONTACT: ""
+PRIVACY_CONTACT: ""
+COMMS_CONTACT: ""
+HR_CONTACT: ""
+IT_CONTACT: ""
+SOC_EMAIL: ""
+SOC_CHANNEL: ""          # everyday chat channel
+SOC_PHONE: ""            # on-call number
+OUT_OF_BAND_CHANNEL: ""  # works when email, chat, and SSO are down
+IR_RETAINER: ""          # outside incident response firm
+
+# Tools
+SIEM: ""
+EDR: ""
+IDENTITY_PROVIDER: ""
+EMAIL_PLATFORM: ""
+CASE_SYSTEM: ""
+SECRETS_MANAGER: ""
+EVIDENCE_STORE: ""
+
+# Program
+SOC_HOURS: ""            # 24x7, or 08:00-18:00 Mon-Fri plus on-call
+LOG_RETENTION: ""        # 12 months, 3 of them searchable
