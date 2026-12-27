@@ -1,0 +1,5 @@
+match:
+  - {Image: 'C:\Windows\System32\ntdsutil.exe', CommandLine: 'ntdsutil "ac i ntds" "ifm" "create full c:\temp" q q'}
+no_match:
+  - {Image: 'C:\Windows\System32\ntdsutil.exe', CommandLine: 'ntdsutil "metadata cleanup" q'}
+  - {Image: 'C:\Windows\System32\cmd.exe', CommandLine: 'cmd /c echo ifm'}

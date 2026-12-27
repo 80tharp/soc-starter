@@ -1,0 +1,6 @@
+match:
+  - {Image: 'C:\ProgramData\rclone.exe', CommandLine: 'rclone.exe copy D:\shares remote:backup'}
+  - {Image: 'C:\ProgramData\svchost.exe', CommandLine: 'svchost.exe copy D:\shares remote:x --transfers 40'}
+no_match:
+  - {Image: 'C:\Program Files\rclone\rclone.exe', CommandLine: 'rclone.exe version'}
+  - {Image: 'C:\Windows\System32\cmd.exe', CommandLine: 'cmd.exe /c copy a.txt b.txt'}

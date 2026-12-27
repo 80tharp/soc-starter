@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "stacks/*/prebuilt-rules.yaml",
+  "type": "object",
+  "required": ["rules"],
+  "additionalProperties": false,
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "integration", "log_source", "playbook", "noise"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "integration": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "log_source": { "type": "string", "pattern": "^LS-[0-9]{3}$" },
+          "playbook": { "type": "string", "pattern": "^PB-[0-9]{3}$" },
+          "noise": { "enum": ["low", "medium", "high", "unknown"] }
+        }
+      }
+    }
+  }
+}

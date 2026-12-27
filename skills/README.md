@@ -8,6 +8,11 @@ A skill is a folder of reusable know-how that an agent loads when it needs it. T
 | [ioc-enrichment](ioc-enrichment/SKILL.md) | Looking up addresses, domains, URLs, and hashes |
 | [incident-timeline](incident-timeline/SKILL.md) | Building a sourced timeline |
 | [detection-authoring](detection-authoring/SKILL.md) | Writing and testing a Sigma rule |
+| [log-source-check](log-source-check/SKILL.md) | Checking that a log source arrives and is complete, in Elastic |
+| [elastic-search](elastic-search/SKILL.md) | Searching logs with ES\|QL |
+| [elastic-rule-tuning](elastic-rule-tuning/SKILL.md) | Choosing, deploying, and tuning rules in Elastic |
+| [falcon-investigation](falcon-investigation/SKILL.md) | Investigating a CrowdStrike Falcon detection or host |
+| [falcon-elastic-pivot](falcon-elastic-pivot/SKILL.md) | Following a host, user, or process between Falcon and Elastic |
 
 ## Skill, playbook, or runbook?
 

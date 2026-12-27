@@ -1,0 +1,128 @@
+# Maps Sigma fields to the fields that Elastic's integrations write, for a SIEM that gets its
+# endpoint data from CrowdStrike Falcon Data Replicator (FDR).
+#
+# Why not only the built-in ecs_windows pipeline: it maps ParentImage to process.parent.executable.
+# FDR process events have process.parent.name instead, so those rules would never match, without an
+# error. It also leaves cloud, Microsoft 365, and audit fields unmapped.
+#
+# Checked against integration versions: crowdstrike 5.1.1, aws 8.21.2, o365 5.0.1, elasticsearch and
+# kibana. Check again when you upgrade one.
+name: Elastic with CrowdStrike FDR
+priority: 20
+allowed_backends: [esql]
+transformations:
+  # Endpoint process events from FDR
+  - id: fdr_fields
+    type: field_name_mapping
+    mapping:
+      Image: process.executable
+      CommandLine: process.command_line
+      ParentImage: process.parent.name
+      ProcessId: process.pid
+      User: user.id
+      sha256: process.hash.sha256
+    rule_conditions: &process
+      - {type: logsource, category: process_creation}
+  # The parent has a file name but no path: '\winword.exe' becomes 'winword.exe'.
+  - id: fdr_parent_is_a_name
+    type: replace_string
+    regex: '^\*\\([^\\*]+)$'
+    replacement: '\1'
+    field_name_conditions:
+      - {type: include_fields, fields: [process.parent.name]}
+    rule_conditions: *process
+  - id: fdr_process_start
+    type: add_condition
+    conditions:
+      event.action: [ProcessRollup2, SyntheticProcessRollup2]
+    rule_conditions: *process
+  - id: fdr_windows
+    type: add_condition
+    conditions: {host.os.type: windows}
+    rule_conditions:
+      - {type: logsource, category: process_creation, product: windows}
+  - id: fdr_linux
+    type: add_condition
+    conditions: {host.os.type: linux}
+    rule_conditions:
+      - {type: logsource, category: process_creation, product: linux}
+  - id: fdr_index
+    type: set_state
+    key: index
+    val: logs-crowdstrike.fdr-*
+    rule_conditions: *process
+
+  # Windows Security log, from the System or Windows integration
+  - id: windows_security_fields
+    type: field_name_mapping
+    mapping:
+      EventID: event.code
+      Provider_Name: event.provider
+    rule_conditions: &windows_security
+      - {type: logsource, product: windows, service: security}
+  # event.code is text in Elastic, and ES|QL refuses to compare text with a number.
+  - id: windows_security_code_is_text
+    type: convert_type
+    target_type: str
+    field_name_conditions:
+      - {type: include_fields, fields: [event.code]}
+    rule_conditions: *windows_security
+  - id: windows_security_index
+    type: set_state
+    key: index
+    val: [logs-system.security-*, logs-windows.forwarded-*]
+    rule_conditions: *windows_security
+
+  # AWS CloudTrail
+  - id: cloudtrail_fields
+    type: field_name_mapping
+    mapping:
+      eventSource: event.provider
+      eventName: event.action
+      errorCode: aws.cloudtrail.error_code
+    rule_conditions: &cloudtrail
+      - {type: logsource, product: aws, service: cloudtrail}
+  - id: cloudtrail_index
+    type: set_state
+    key: index
+    val: logs-aws.cloudtrail-*
+    rule_conditions: *cloudtrail
+
+  # Microsoft 365: the integration splits Parameters into one field per parameter, so a text search
+  # on it cannot work.
+  - id: m365_parameters
+    type: detection_item_failure
+    message: Elastic splits Parameters into separate fields. Use Elastic's prebuilt rule instead.
+    field_name_conditions:
+      - {type: include_fields, fields: [Parameters]}
+    rule_conditions:
+      - {type: logsource, product: m365}
+
+  # CrowdStrike Falcon Event Streams
+  - id: event_streams_fields
+    type: field_name_mapping
+    mapping:
+      metadata.eventType: crowdstrike.metadata.eventType
+      event.ServiceName: crowdstrike.event.ServiceName
+      event.OperationName: crowdstrike.event.OperationName
+    rule_conditions: &event_streams
+      - {type: logsource, product: crowdstrike, service: event_streams}
+  - id: event_streams_index
+    type: set_state
+    key: index
+    val: logs-crowdstrike.falcon-*
+    rule_conditions: *event_streams
+
+  # Elastic's own audit logs already use the names in the rules
+  - id: kibana_audit_index
+    type: set_state
+    key: index
+    val: logs-kibana.audit-*
+    rule_conditions:
+      - {type: logsource, product: elastic, service: kibana_audit}
+  - id: elasticsearch_audit_index
+    type: set_state
+    key: index
+    val: logs-elasticsearch.audit-*
+    rule_conditions:
+      - {type: logsource, product: elastic, service: elasticsearch_audit}

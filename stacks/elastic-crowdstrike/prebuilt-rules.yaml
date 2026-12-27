@@ -1,0 +1,96 @@
+# A first set of Elastic's prebuilt detection rules to turn on, and the playbook for each.
+#
+# Only names and IDs are listed. The rules themselves come with Elastic under its own license, so
+# install them in Kibana and do not copy their text here. Names were checked on 2026-12-27.
+#
+# integration: the Elastic integration that must send data before the rule can match
+# noise:       Elastic's own estimate, where it gives one. Your data decides.
+rules:
+  # EDR alerts. Turn these on first: they bring Falcon's own detections into Elastic.
+  - {id: aeebe561-c338-4118-9924-8cb4e478aa58, name: "CrowdStrike External Alerts", integration: crowdstrike, log_source: LS-011, playbook: PB-003, noise: unknown}
+  - {id: 8d4d0a23-19d3-4186-a6f1-6f0760d2e070, name: "Multiple External EDR Alerts by Host", integration: crowdstrike, log_source: LS-011, playbook: PB-003, noise: low}
+  # Several alerts about one account
+  - {id: 1dd99dbf-b98d-4956-876b-f13bc0ce017f, name: "Alerts From Multiple Integrations by User Name", integration: any, log_source: LS-011, playbook: PB-002, noise: low}
+  # Endpoint: ransomware preparation
+  - {id: b5ea4bfe-a1b2-421f-9d47-22a75a6f2921, name: "Volume Shadow Copy Deleted or Resized via VssAdmin", integration: crowdstrike, log_source: LS-002, playbook: PB-004, noise: medium}
+  - {id: dc9c1f74-dac3-48e3-b47f-eb79db358f57, name: "Volume Shadow Copy Deletion via WMIC", integration: crowdstrike, log_source: LS-002, playbook: PB-004, noise: medium}
+  - {id: d99a037b-c8e2-47a5-97b9-170d076827c4, name: "Volume Shadow Copy Deletion via PowerShell", integration: crowdstrike, log_source: LS-002, playbook: PB-004, noise: medium}
+  - {id: d117cbb4-7d56-41b4-b999-bdf8c25648a0, name: "Symbolic Link to Shadow Copy Created", integration: crowdstrike, log_source: LS-002, playbook: PB-004, noise: low}
+  # Endpoint: execution and credential theft
+  - {id: fbad57ec-4442-48db-a34f-5ee907b44a22, name: "Potential Fake CAPTCHA Phishing Attack", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: low}
+  - {id: a624863f-a70d-417f-a7d2-7a404638d47f, name: "Suspicious MS Office Child Process", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: 181f6b23-3799-445e-9589-0018328a9e46, name: "Script Execution via Microsoft HTML Application", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: low}
+  - {id: 48e60a73-08e8-42aa-8f51-4ed92c64dbea, name: "Suspicious Microsoft HTML Application Child Process", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: c9847fe9-3bed-4e6b-b319-f9956d6dd02a, name: "Potential Remote Install via MsiExec", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: f036953a-4615-4707-a1ca-dc53bf69dcd5, name: "Unusual Child Processes of RunDLL32", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: low}
+  - {id: ee7726cc-babc-4885-988c-f915173ac0c0, name: "Suspicious Execution from a WebDav Share", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: low}
+  - {id: 3bc6deaa-fbd4-433a-ae21-3e892f95624f, name: "NTDS or SAM Database File Copied", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: d9af2479-ad13-4471-a312-f586517f1243, name: "Curl or Wget Spawned via Node.js", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: 0871a5d8-6b5f-4a12-a568-fd7bc05bd8db, name: "Node.js Pre or Post-Install Script Execution", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: 5ae02ebc-a5de-4eac-afe6-c88de696477d, name: "Potential Chroot Container Escape via Mount", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: low}
+  # Endpoint: remote access and tunnels
+  - {id: c3f8a1d2-4b5e-4c6f-9a8b-1e2d3f4a5b6c, name: "Multiple Remote Management Tool Vendors on Same Host", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: 1b5e9d4a-7c2f-4e8b-a3d6-0f9c8e2b1a4d, name: "Remote Management Access Launch After MSI Install", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: low}
+  - {id: 78de1aeb-5225-4067-b8cc-f4a1de8a8546, name: "Suspicious ScreenConnect Client Child Process", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: 0b96dfd8-5b8c-4485-9a1c-69ff7839786a, name: "Attempt to Establish VScode Remote Tunnel", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: d6e1b3f0-8a2c-4e7d-b5f9-1c0e3a6d8b2f, name: "Potential Protocol Tunneling via Cloudflared", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  - {id: 76fd43b7-3480-4dd9-8ad7-8bd36bfad92f, name: "Potential Remote Desktop Tunneling Detected", integration: crowdstrike, log_source: LS-002, playbook: PB-003, noise: medium}
+  # Windows domain and PowerShell
+  - {id: bdcf646b-08d4-492c-870a-6c04e3700034, name: "Potential Privileged Escalation via SamAccountName Spoofing", integration: windows, log_source: LS-001, playbook: PB-003, noise: low}
+  - {id: 6bed021a-0afb-461c-acbe-ffdb9574d3f3, name: "Remote Computer Account DnsHostName Update", integration: windows, log_source: LS-001, playbook: PB-003, noise: low}
+  - {id: ac96ceb8-4399-4191-af1d-4feeac1f1f46, name: "Potential Invoke-Mimikatz PowerShell Script", integration: windows, log_source: LS-001, playbook: PB-003, noise: low}
+  # Identity: Microsoft Entra ID
+  - {id: d2c02b2b-bd01-4d4a-a17a-8df8f357b015, name: "Entra ID AiTM Phishing-Kit Chain Detected", integration: azure, log_source: LS-003, playbook: PB-002, noise: unknown}
+  - {id: e5420ced-bc42-4783-a8df-99320567e090, name: "Entra ID OAuth Device Code Phishing via AiTM", integration: azure, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67890, name: "Entra ID Protection Admin Confirmed Compromise", integration: azure, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: 1c6a8c7a-5cb6-4a82-ba27-d5a5b8a40a38, name: "Entra ID Illicit Consent Grant via Registered Application", integration: azure, log_source: LS-003, playbook: PB-002, noise: medium}
+  - {id: cca64114-fb8b-11ef-86e2-f661ea17fbce, name: "Entra ID User Sign-in Brute Force Attempted", integration: azure, log_source: LS-003, playbook: PB-002, noise: medium}
+  - {id: ed9ecd27-e3e6-4fd9-8586-7754803f7fc8, name: "Entra ID Global Administrator Role Assigned (PIM User)", integration: azure, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: 8d9c4128-372a-11f0-9d8f-f661ea17fbcd, name: "Entra ID Elevated Access to User Access Administrator", integration: azure, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: bc48bba7-4a23-4232-b551-eca3ca1e3f20, name: "Entra ID Conditional Access Policy (CAP) Modified", integration: azure, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: a6d4e070-b9b9-4294-b028-d9e21ad47413, name: "Entra ID Protection User Alert and Device Registration", integration: azure, log_source: LS-003, playbook: PB-002, noise: low}
+  # Identity: Okta
+  - {id: 9ed5d08f-aad6-4c03-838c-d686da887c2c, name: "Okta AiTM Session Cookie Replay", integration: okta, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: 97a8e584-fd3b-421f-9b9d-9c9d9e57e9d7, name: "Potentially Successful Okta MFA Bombing via Push Notifications", integration: okta, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: 50742e15-c5ef-49c8-9a2d-31221d45af58, name: "Okta Successful Login After Credential Attack", integration: okta, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: 42bf698b-4738-445b-8231-c834ddefd8a0, name: "Potential Okta Password Spray (Single Source)", integration: okta, log_source: LS-003, playbook: PB-002, noise: medium}
+  - {id: cdbebdc1-dc97-43c6-a538-f26a20c0a911, name: "Okta User Session Impersonation", integration: okta, log_source: LS-003, playbook: PB-002, noise: low}
+  - {id: ee39a9f7-5a79-4b0a-9815-d36b3cf28d3e, name: "Okta FastPass Phishing Detection", integration: okta, log_source: LS-003, playbook: PB-002, noise: low}
+  # Email: Microsoft 365
+  - {id: ec8efb0c-604d-42fa-ac46-ed1cfbc38f78, name: "M365 Exchange Inbox Forwarding Rule Created", integration: o365, log_source: LS-004, playbook: PB-002, noise: medium}
+  - {id: 40fe11c2-376e-11f0-9a82-f661ea17fbcd, name: "M365 Exchange Inbox Phishing Evasion Rule Created", integration: o365, log_source: LS-004, playbook: PB-002, noise: low}
+  - {id: 0c3c80de-08c2-11f0-bd11-f661ea17fbcc, name: "M365 Identity OAuth Illicit Consent Grant by Rare Client and User", integration: o365, log_source: LS-004, playbook: PB-002, noise: medium}
+  - {id: 275b972d-2fed-44fc-9214-08603b3318e3, name: "M365 Potential AiTM UserLoggedIn via Office App (Tycoon2FA)", integration: o365, log_source: LS-004, playbook: PB-002, noise: unknown}
+  # Cloud: AWS
+  - {id: 1aa8fa52-44a7-4dae-b058-f3333b91c8d7, name: "AWS CloudTrail Log Suspended", integration: aws, log_source: LS-005, playbook: PB-006, noise: low}
+  - {id: 7024e2a0-315d-4334-bb1a-441c593e16ab, name: "AWS CloudTrail Log Deleted", integration: aws, log_source: LS-005, playbook: PB-006, noise: low}
+  - {id: 3c59d2e1-8ca1-4f13-b2ac-f4bb99ff69d7, name: "AWS GuardDuty Member Account Manipulation", integration: aws, log_source: LS-005, playbook: PB-006, noise: low}
+  # Cloud: AWS sign-in and access
+  - {id: 4d50a94f-2844-43fa-8395-6afbd5e1c5ef, name: "AWS Management Console Brute Force of Root User Identity", integration: aws, log_source: LS-005, playbook: PB-002, noise: low}
+  - {id: a80ffc40-a256-475a-a86a-74361930cdb1, name: "AWS IAM SAML Provider Created", integration: aws, log_source: LS-005, playbook: PB-002, noise: low}
+  - {id: 47403d72-3ee2-4752-a676-19dc8ff2b9d6, name: "AWS IAM OIDC Provider Created by Rare User", integration: aws, log_source: LS-005, playbook: PB-002, noise: low}
+  # Cloud: AWS ransomware and destruction
+  - {id: 4ddac6c1-e4be-4e2b-95b5-0654cb8d423c, name: "AWS Backup Vault Deleted or Vault Lock Removed", integration: aws, log_source: LS-005, playbook: PB-004, noise: unknown}
+  - {id: c1a9ed70-d349-11ef-841c-f661ea17fbcd, name: "Unusual AWS S3 Object Encryption with SSE-C", integration: aws, log_source: LS-005, playbook: PB-004, noise: low}
+  # Cloud: Azure
+  - {id: 5370d4cd-2bb3-4d71-abf5-1e1d0ff5a2de, name: "Azure Diagnostic Settings Deleted", integration: azure, log_source: LS-005, playbook: PB-006, noise: low}
+  # Cloud: Azure destruction
+  - {id: b2c3d4e5-6f7a-8b9c-0d1e-2f3a4b5c6d7e, name: "Azure Storage Account Deletions by User", integration: azure, log_source: LS-005, playbook: PB-004, noise: low}
+  - {id: d8f4e3b0-8a1b-11ef-9b4a-f661ea17fbce, name: "Azure Compute Restore Point Collections Deleted", integration: azure, log_source: LS-005, playbook: PB-004, noise: low}
+  # AI platform: Claude. Needs the Compliance API and Elastic 9.4 or later.
+  - {id: b0b81938-a2d3-4222-977b-56f9c81afcf7, name: "Anthropic SSO Disabled or Connection Removed", integration: anthropic, log_source: LS-009, playbook: PB-002, noise: unknown}
+  - {id: f280afaf-332a-40c9-9213-8e2e717ed320, name: "Anthropic Admin Role Assigned to User", integration: anthropic, log_source: LS-009, playbook: PB-002, noise: unknown}
+  - {id: b8c429a1-67f3-448c-a960-951807dd2cd8, name: "Anthropic Compliance API Key Created", integration: anthropic, log_source: LS-009, playbook: PB-002, noise: unknown}
+  - {id: e89e4744-039e-4290-9835-63ea42fe531e, name: "Anthropic Impossible Travel Login", integration: anthropic, log_source: LS-009, playbook: PB-002, noise: unknown}
+  # AI platform: Claude logging and data
+  - {id: 4890f6d3-709f-440e-9135-d22403516ef7, name: "Anthropic Compliance API Logging Disabled", integration: anthropic, log_source: LS-009, playbook: PB-006, noise: unknown}
+  # AI platform: Claude data exports
+  - {id: 00955b87-ed85-4977-8ab1-9140f85b9d6c, name: "Anthropic Organization Data Export Accessed", integration: anthropic, log_source: LS-009, playbook: PB-005, noise: unknown}
+  # Git platform: GitHub
+  - {id: f419b071-4568-4559-a81f-109075160537, name: "GitHub Audit Log Streaming Configuration Modified or Deleted", integration: github, log_source: LS-010, playbook: PB-006, noise: unknown}
+  - {id: e148c3cc-89f7-4a0c-a2f9-2d8fbe23e443, name: "GitHub MFA Requirement Disabled", integration: github, log_source: LS-010, playbook: PB-006, noise: unknown}
+  - {id: b60d3944-7ef3-4267-9a18-2f1114b066cb, name: "GitHub SAML SSO Disabled", integration: github, log_source: LS-010, playbook: PB-006, noise: unknown}
+  # Git platform: GitHub data
+  - {id: 0fe75796-0258-4e19-a762-26228edcc468, name: "GitHub Exfiltration via High Number of Repository ZIP Downloads", integration: github, log_source: LS-010, playbook: PB-005, noise: unknown}
+  - {id: 305f8b49-ac0a-4f08-82fe-560cd30d66fd, name: "GitHub Secret Scanning Alert for a Publicly Leaked Secret", integration: github, log_source: LS-010, playbook: PB-005, noise: unknown}
+  - {id: 8c707e4c-bd20-4ff4-bda5-4dc3b34ce298, name: "GitHub Private Repository Turned Public", integration: github, log_source: LS-010, playbook: PB-005, noise: low}

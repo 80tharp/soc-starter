@@ -1,0 +1,39 @@
+title: CrowdStrike Falcon Sensor Tampering Attempt
+id: ab53025f-8e6c-4653-b96d-7939a407957e
+status: experimental
+description: Detects commands that stop, disable, or remove the CrowdStrike Falcon sensor on Windows. Sensor protection blocks most of these, so an attempt that fails still matters.
+references:
+    - https://attack.mitre.org/techniques/T1685/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_tool:
+        Image|endswith:
+            - '\sc.exe'
+            - '\net.exe'
+            - '\net1.exe'
+            - '\fltmc.exe'
+            - '\taskkill.exe'
+    selection_verb:
+        CommandLine|contains:
+            - ' stop '
+            - ' delete '
+            - ' config '
+            - ' unload '
+            - ' /im '
+    selection_target:
+        CommandLine|contains:
+            - 'csagent'
+            - 'csfalcon'
+    selection_uninstaller:
+        Image|endswith: '\CsUninstallTool.exe'
+    condition: all of selection_t* and selection_verb or selection_uninstaller
+falsepositives:
+    - Planned sensor removal or repair by the endpoint team as part of a recorded change
+level: high

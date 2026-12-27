@@ -40,5 +40,5 @@ _Fill in, such as machines without {{EDR}}_
 
 ## What changes now
 
-- [ ] Write a rule for unapproved remote access tools
+- [ ] Add your approved tools to `detections/rules/endpoint/remote-access-tool-started.yml` as an exclusion
 - [ ] Block the ones that nobody needs

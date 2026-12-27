@@ -30,6 +30,7 @@ The order matters more than the dates. Each phase makes the next one useful.
 ## Days 31 to 60: see the important things
 
 - [ ] Connect identity, endpoint, email, and cloud audit logs to {{SIEM}}
+- [ ] Follow the setup order in [stacks/](../stacks/README.md) if your products are listed there
 - [ ] Set up alerts for log sources that go quiet
 - [ ] Deploy the starter detections and tune them against your own data
 - [ ] Give every alert a playbook, and turn off the ones that nobody acts on

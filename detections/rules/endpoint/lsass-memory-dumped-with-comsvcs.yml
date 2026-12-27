@@ -1,0 +1,27 @@
+title: LSASS Memory Dumped With Comsvcs
+id: 1c82c69c-6189-4ded-b91c-fb5142cd98f3
+status: experimental
+description: Detects rundll32 calling the MiniDump function of comsvcs.dll, a common way to steal credentials from LSASS memory without bringing a tool.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\rundll32.exe'
+        CommandLine|contains: 'comsvcs'
+    selection_function:
+        CommandLine|contains:
+            - 'MiniDump'
+            - '#24'
+            - '#+24'
+    condition: all of selection_*
+falsepositives:
+    - None known. Developers dump their own processes in other ways.
+level: critical

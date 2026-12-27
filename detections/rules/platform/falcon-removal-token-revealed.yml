@@ -1,0 +1,24 @@
+title: CrowdStrike Falcon Removal Token Revealed
+id: 7fa3f7a9-c836-45e4-b849-a37377c21b92
+status: experimental
+description: Detects someone displaying the token that is needed to remove a protected Falcon sensor from a machine. With it, an attacker can uninstall the sensor cleanly.
+references:
+    - https://attack.mitre.org/techniques/T1685/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: crowdstrike
+    service: event_streams
+    definition: Falcon Event Streams, or the Falcon SIEM Connector
+detection:
+    selection:
+        metadata.eventType: UserActivityAuditEvent
+        event.ServiceName: sensor_update_policy
+        event.OperationName: reveal_token
+    condition: selection
+falsepositives:
+    - Repair or removal of a sensor by the endpoint team. Match the device to a ticket.
+level: high

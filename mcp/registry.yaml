@@ -67,3 +67,63 @@ servers:
     untrusted_output: true
     doc: mcp/servers/email-response.md
     last_certified: null
+  # Elastic and CrowdStrike. Delete these if you use other tools. See stacks/elastic-crowdstrike/.
+  - id: MCP-005
+    name: elastic-agent-builder
+    purpose: Search logs and alerts in Elastic
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    transport: http
+    version: ""
+    access: read
+    data: confidential
+    allowed_tools:
+      - platform_core_execute_esql
+      - platform_core_generate_esql
+      - platform_core_get_document_by_id
+      - platform_core_get_index_mapping
+      - platform_core_list_indices
+      - security_alerts
+    actions: [read-telemetry]
+    credential: "{{SECRETS_MANAGER}}: soc/mcp/elastic-agent-builder"
+    untrusted_output: true
+    doc: mcp/servers/elastic-agent-builder.md
+    last_certified: null
+  - id: MCP-006
+    name: crowdstrike-hosted
+    purpose: Look at Falcon detections, hosts, and intelligence, for a signed-in analyst
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    transport: http
+    version: ""
+    access: read
+    data: confidential
+    allowed_tools: [search_tools, execute_tool]
+    actions: [read-telemetry, enrich-indicator]
+    credential: Each analyst signs in with their own Falcon account and the read-only MCP role
+    untrusted_output: true
+    doc: mcp/servers/crowdstrike-hosted.md
+    last_certified: null
+  - id: MCP-007
+    name: falcon-read
+    purpose: Look at Falcon detections, hosts, and intelligence, for an agent without a signed-in person
+    owner: "{{SOC_LEAD}}"
+    status: proposed
+    transport: stdio
+    version: "0.20.2"
+    access: read
+    data: confidential
+    allowed_tools:
+      - falcon_search_detections
+      - falcon_get_detection_details
+      - falcon_aggregate_detections
+      - falcon_search_hosts
+      - falcon_get_host_details
+      - falcon_search_indicators
+      - falcon_search_actors
+      - falcon_search_reports
+    actions: [read-telemetry, enrich-indicator]
+    credential: "{{SECRETS_MANAGER}}: soc/mcp/falcon-read"
+    untrusted_output: true
+    doc: mcp/servers/falcon-read.md
+    last_certified: null
