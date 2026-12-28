@@ -1,0 +1,5 @@
+match:
+  - {Image: 'C:\Users\a.example\Downloads\AnyDesk.exe', CommandLine: 'AnyDesk.exe --silent'}
+  - {Image: 'C:\Program Files (x86)\ScreenConnect Client\ScreenConnect.ClientService.exe', CommandLine: 'ScreenConnect.ClientService.exe'}
+no_match:
+  - {Image: 'C:\Windows\System32\mstsc.exe', CommandLine: 'mstsc.exe /v:srv-files-01'}

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "elastic-agent-builder": {
+      "type": "http",
+      "url": "${KIBANA_URL}/api/agent_builder/mcp",
+      "headers": { "Authorization": "ApiKey ${ELASTIC_MCP_API_KEY}" }
+    },
+    "crowdstrike-hosted": {
+      "type": "http",
+      "url": "${CROWDSTRIKE_MCP_URL:-https://mcp.crowdstrike.com/v1}"
+    },
+    "falcon-read": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["falcon-mcp@0.20.2", "--read-only"],
+      "env": {
+        "FALCON_CLIENT_ID": "${FALCON_CLIENT_ID}",
+        "FALCON_CLIENT_SECRET": "${FALCON_CLIENT_SECRET}",
+        "FALCON_BASE_URL": "${FALCON_BASE_URL}",
+        "FALCON_MCP_MODULES": "detections,hosts,intel",
+        "FALCON_MCP_READ_ONLY": "true"
+      }
+    }
+  }
+}

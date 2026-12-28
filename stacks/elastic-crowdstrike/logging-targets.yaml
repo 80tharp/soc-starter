@@ -1,0 +1,207 @@
+# What to collect in Elastic when CrowdStrike Falcon is the EDR, and in which order.
+# Status, owner, and retention stay in detections/log-sources.yaml. This file says how.
+#
+# step:         1 (first week) | 2 (first month) | 3 (first quarter)
+# use:          detect (rules read it, keep it fast) | investigate (keep it cheaper, search on demand)
+# collect:      what to turn on or pick
+# prove_it:     do this, then check that the event arrives
+# integration:  Elastic integration package. data_streams are the ones to enable.
+# Names were checked against Elastic's integrations repository on 2026-12-27.
+targets:
+  # Step 1: your own tools, identity, and the control planes
+  - log_source: LS-011
+    step: 1
+    use: detect
+    integration: crowdstrike
+    data_streams: [alert]
+    collect: Falcon alerts of all severities, through the REST API. The API client needs only Alerts read.
+    prove_it: Run CrowdStrike's documented test detection on a test machine.
+    watch_out: "Enable the prebuilt rule CrowdStrike External Alerts, or the alerts stay in the index and nobody sees them. If you also enable the general External Alerts rule, exclude CrowdStrike there. Otherwise every alert appears twice."
+  - log_source: LS-012
+    step: 1
+    use: investigate
+    integration: crowdstrike
+    data_streams: [host]
+    collect: Host inventory. The API client needs only Hosts read.
+    prove_it: Compare the host count with the Falcon console.
+    watch_out: Machines without a sensor do not appear here. Compare with the asset list or the directory to find them.
+  - log_source: LS-013
+    step: 1
+    use: detect
+    integration: crowdstrike
+    data_streams: [falcon]
+    collect: Falcon Event Streams, for console sign-ins, policy changes, and Real Time Response sessions. The API client needs only Event streams read.
+    prove_it: Open and close a Real Time Response session on a test machine.
+    watch_out: The input can stop after too many failed connections. Turn on unlimited retries where your Elastic Agent version has the option, and alert when the source goes quiet.
+  - log_source: LS-014
+    step: 1
+    use: detect
+    integration: kibana
+    data_streams: [audit]
+    collect: Kibana audit log, for rule changes, sign-ins, and the calls that agents make through Kibana's MCP server
+    prove_it: Disable and enable a test rule.
+    watch_out: Audit logging is off by default and needs a paid subscription. Send it to a cluster that the same administrators cannot change, if you have one.
+  - log_source: LS-014
+    step: 1
+    use: detect
+    integration: elasticsearch
+    data_streams: [audit]
+    collect: "Elasticsearch audit log. Start with these event types: authentication_failed, access_denied, security_config_change."
+    prove_it: Create and delete a test API key.
+    watch_out: Including access_granted or request bodies creates a very large volume, and can store sensitive data.
+  - log_source: LS-003
+    step: 1
+    use: detect
+    integration: azure
+    data_streams: [signinlogs, auditlogs, identity_protection]
+    collect: Microsoft Entra ID interactive, non-interactive, service principal, and managed identity sign-ins, plus audit logs and risk events
+    prove_it: Fail one sign-in on purpose, and add a test user to a test group.
+    watch_out: Entra sends each category only after you select it in the diagnostic settings. Non-interactive sign-ins are most of the volume, and stolen tokens show up there.
+  - log_source: LS-003
+    step: 1
+    use: detect
+    integration: okta
+    data_streams: [system]
+    collect: Okta System Log, if Okta is the identity provider
+    prove_it: Fail one sign-in on purpose, and reset the MFA of a test user.
+    watch_out: Use an API service app with read access to logs instead of an administrator's token.
+  - log_source: LS-004
+    step: 1
+    use: detect
+    integration: o365
+    data_streams: [audit]
+    collect: Microsoft 365 management activity for Exchange, SharePoint, Entra ID, and general audit
+    prove_it: Create an inbox rule in a test mailbox.
+    watch_out: Events can arrive hours late, so rules need a longer look-back. Which mailbox events you get depends on the Microsoft license.
+  - log_source: LS-005
+    step: 1
+    use: detect
+    integration: aws
+    data_streams: [cloudtrail, guardduty]
+    collect: One organization-wide CloudTrail for all regions, and GuardDuty findings
+    prove_it: Create and delete a test IAM user.
+    watch_out: Management events are enough to start. Turn on data events only for buckets that hold sensitive data, because they can cost more than everything else.
+  - log_source: LS-005
+    step: 1
+    use: detect
+    integration: azure
+    data_streams: [activitylogs, platformlogs]
+    collect: Azure activity log for every subscription, and Key Vault logs
+    prove_it: Create and delete a test resource group.
+    watch_out: Use a policy to add the diagnostic setting, so that new subscriptions are covered.
+  - log_source: LS-005
+    step: 1
+    use: detect
+    integration: gcp
+    data_streams: [audit]
+    collect: Google Cloud admin activity logs, from a sink at the organization level
+    prove_it: Create and delete a test service account.
+    watch_out: Data access logs are mostly off by default. Turn them on for sensitive projects only.
+  - log_source: LS-001
+    step: 1
+    use: detect
+    integration: system
+    data_streams: [security, system]
+    collect: "Domain controllers first, then servers. Security log: 1102, 4624, 4625, 4648, 4662, 4672, 4697, 4698, 4719, 4720, 4724, 4728, 4732, 4756, 4768, 4769, 4771, 4776, 5136. System log: 7045."
+    prove_it: Clear the Security log on a test machine.
+    watch_out: Windows records many of these only after you turn on the matching advanced audit policy. Falcon does not replace this log, because it has no full Kerberos and directory history.
+
+  # Step 2: endpoint detail and the paths in
+  - log_source: LS-002
+    step: 2
+    use: detect
+    integration: crowdstrike
+    data_streams: [fdr]
+    collect: "Falcon Data Replicator. Process, DNS, network, and sign-in events first: ProcessRollup2, SyntheticProcessRollup2, DnsRequest, NetworkConnectIP4, NetworkConnectIP6, UserLogon."
+    prove_it: Start notepad.exe on a test machine, and find it by command line.
+    watch_out: "FDR is a separate CrowdStrike subscription, and it will probably be your largest source. Most prebuilt endpoint rules and every process rule in this repository need it. Without it, keep those searches in Falcon. Events mostly carry only the host ID, so look up the name with a join. Queue messages are deleted once they are read, so a second reader needs its own feed."
+  - log_source: LS-001
+    step: 2
+    use: detect
+    integration: windows
+    data_streams: [powershell_operational, forwarded]
+    collect: PowerShell script block log, event 4104. Use forwarded events when you cannot install an agent on every server.
+    prove_it: Run a harmless script on a test machine.
+    watch_out: Turn on script block logging by policy first. Scripts can contain passwords.
+  - log_source: LS-006
+    step: 2
+    use: detect
+    integration: panw
+    data_streams: [panos]
+    collect: VPN sign-ins and session starts. Example for Palo Alto Networks. Pick the integration for your product.
+    prove_it: Sign in to the VPN with a test user.
+    watch_out: Collect the administrator log of the device as well. VPN devices are often the first thing attackers break into.
+  - log_source: LS-009
+    step: 2
+    use: detect
+    integration: anthropic
+    data_streams: [audit]
+    collect: Claude activity from the Compliance API, including sign-ins, API keys, connectors, and sharing
+    prove_it: Create a test project.
+    watch_out: Only some Claude plans include the Compliance API. It is not a log of each agent's tool calls. Record those yourself, together with the Kibana and Falcon audit logs.
+  - log_source: LS-010
+    step: 2
+    use: detect
+    integration: github
+    data_streams: [audit, secret_scanning]
+    collect: Organization audit log. Example for GitHub.
+    prove_it: Change a setting on a test repository.
+    watch_out: The audit log API needs GitHub Enterprise Cloud. Git clone and fetch events have a much shorter retention there, so collect them early.
+  - log_source: LS-015
+    step: 2
+    use: detect
+    integration: auditd_manager
+    data_streams: [auditd]
+    collect: Program starts and changes to accounts, SSH keys, and sudo on servers that face the internet
+    prove_it: Add a line to a test user's authorized_keys file.
+    watch_out: Only one program can own the Linux audit system. Check that Falcon or auditd does not already use it. Start with a short rule list.
+  - log_source: LS-018
+    step: 2
+    use: investigate
+    integration: entityanalytics_entra_id
+    data_streams: [user, device]
+    collect: Users, managers, groups, and devices from the directory. There is an Okta version as well.
+    prove_it: Look up your own account.
+    watch_out: This is personal data. Limit who can read the index.
+
+  # Step 3: network, secrets, and the rest
+  - log_source: LS-007
+    step: 3
+    use: investigate
+    integration: zscaler_zia
+    data_streams: [web, dns]
+    collect: Web proxy and DNS. Example for Zscaler. Pick the integration for your product.
+    prove_it: Visit a test address that the proxy blocks.
+    watch_out: Falcon's DnsRequest events already cover machines with a sensor. This source matters most for the others.
+  - log_source: LS-008
+    step: 3
+    use: investigate
+    integration: panw
+    data_streams: [panos]
+    collect: Threat and administrator logs for detection, and allowed traffic at the internet edge for searches
+    prove_it: Block one connection on purpose.
+    watch_out: Do not start with denied inbound traffic. It is a lot of data and rarely changes a decision.
+  - log_source: LS-016
+    step: 3
+    use: detect
+    integration: kubernetes
+    data_streams: [audit_logs]
+    collect: API server audit log. For a managed cluster, use the cloud provider's version.
+    prove_it: Open a shell in a test container.
+    watch_out: Log only the metadata for secrets, or their contents end up in the SIEM.
+  - log_source: LS-017
+    step: 3
+    use: detect
+    integration: hashicorp_vault
+    data_streams: [audit]
+    collect: Reads, policy changes, and sign-ins. Example for HashiCorp Vault. Pick the integration for your product.
+    prove_it: Read a test secret.
+    watch_out: Vault can stop answering requests when its only audit output is blocked. Set up two.
+  - log_source: LS-019
+    step: 3
+    use: investigate
+    integration: crowdstrike
+    data_streams: [vulnerability]
+    collect: Falcon vulnerability findings, if you have that module. Tenable and others have their own integrations.
+    prove_it: Compare one host with the console.
+    watch_out: Use it to judge an alert, not to create alerts.

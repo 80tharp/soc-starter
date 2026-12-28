@@ -9,6 +9,7 @@ A placeholder repository for standing up a security operations center (SOC). It 
 1. Copy this repo into a private one by following [GETTING-STARTED.md](GETTING-STARTED.md). Do not fork it, because [a fork of a public repository is itself public](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks).
 2. Fill in the placeholders with `python scripts/placeholders.py fill`.
 3. Work through the first-90-days list in [program/roadmap.md](program/roadmap.md).
+4. If you use Elastic or CrowdStrike Falcon, follow [stacks/elastic-crowdstrike](stacks/elastic-crowdstrike/README.md). If not, delete that folder and what it lists under "If you use other tools".
 
 ## What goes where
 
@@ -23,6 +24,7 @@ A placeholder repository for standing up a security operations center (SOC). It 
 | [skills/](skills/README.md) | What reusable know-how can an agent load? | Agents, skill authors |
 | [mcp/](mcp/README.md) | Which tools can agents connect to, and who approved them? | Agent owners, security engineering |
 | [detections/](detections/README.md) | What do we alert on, and is it tested? | Detection engineers |
+| [stacks/](stacks/README.md) | How do we set this up with the products we chose? | Detection engineers, security engineering |
 | [hunts/](hunts/README.md) | What did we go looking for, and what did we learn? | Threat hunters |
 | [intel/](intel/README.md) | Which threats matter to us? | Intel, detection engineers |
 | [templates/](templates/README.md) | What does a good report look like? | Analysts, incident commander |
@@ -45,6 +47,7 @@ The layers point downward: a **policy** says what must be true, a **playbook** d
 python -m pip install -r requirements.txt
 python scripts/validate.py        # structure, metadata, links, registries
 python scripts/test_detections.py # every rule against sample events
+python scripts/convert_detections.py --check # rules still convert to Elastic and Falcon
 python -m pytest -q               # the check scripts themselves
 ```
 

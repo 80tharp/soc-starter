@@ -1,0 +1,29 @@
+title: Linux Reverse Shell Over Dev TCP
+id: 5e44cc90-a011-4adc-a093-5f208f6f168b
+status: experimental
+description: Detects a shell command that opens a network connection through /dev/tcp or /dev/udp, the most common one-line reverse shell on Linux.
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_shell:
+        Image|endswith:
+            - '/bash'
+            - '/sh'
+            - '/dash'
+            - '/zsh'
+    selection_socket:
+        CommandLine|contains:
+            - '/dev/tcp/'
+            - '/dev/udp/'
+    condition: all of selection_*
+falsepositives:
+    - Scripts that test whether a port is open. Exclude by the script's path and account together.
+level: high

@@ -1,0 +1,23 @@
+title: Elasticsearch API Key Created
+id: 100397a1-6229-44ba-a57f-6691680b8d39
+status: experimental
+description: Detects a new Elasticsearch API key. A key keeps working after its owner's password is reset, so attackers create one to keep access to the logs. This event does not name the user. Look up the same request ID in the other audit events.
+references:
+    - https://attack.mitre.org/techniques/T1098/001/
+    - https://www.elastic.co/docs/reference/elasticsearch/elasticsearch-audit-events
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.persistence
+    - attack.t1098.001
+logsource:
+    product: elastic
+    service: elasticsearch_audit
+    definition: Elasticsearch audit logging must be turned on, with the security_config_change event type. It is off by default.
+detection:
+    selection:
+        event.action: 'create_apikey'
+    condition: selection
+falsepositives:
+    - Kibana and Fleet create keys all the time, for example when someone saves a rule. Baseline this, and exclude by key name before you alert on it.
+level: low

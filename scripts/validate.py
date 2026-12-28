@@ -70,6 +70,7 @@ class Checker:
         self.servers: dict[str, dict] = {}
         self.agents: dict[str, dict] = {}
         self.skills: set[str] = set()
+        self.log_sources: dict[str, dict] = {}
 
     def run(self) -> None:
         attack = json.loads((self.root / "schemas/attack.json").read_text(encoding="utf-8"))
@@ -84,6 +85,7 @@ class Checker:
         self.check_agents()
         self.check_agent_playbooks()
         self.check_detections()
+        self.check_stacks()
 
     # Helpers
 
@@ -260,7 +262,7 @@ class Checker:
                     self.note_if_overdue(label, server["last_certified"], 90 if server["access"] == "write" else 180)
         by_name = {server["name"]: server for server in servers}
         for path in repo_files(self.root):
-            if path.name == ".mcp.json" or path == self.root / "mcp/mcp.example.json":
+            if path.name in (".mcp.json", "mcp.example.json"):
                 self.check_mcp_config(path, by_name, must_be_approved=path.name == ".mcp.json")
 
     def check_mcp_config(self, path: Path, by_name: dict, must_be_approved: bool) -> None:
@@ -361,7 +363,7 @@ class Checker:
         self.check_unique(rules, "id", catalog)
         self.check_unique(rules, "rule", catalog)
         self.check_unique(sources, "id", "detections/log-sources.yaml")
-        by_source = {source["id"]: source for source in sources}
+        self.log_sources = by_source = {source["id"]: source for source in sources}
         by_rule = {rule["rule"]: rule for rule in rules}
         folder = self.root / "detections/rules"
         found = set()
@@ -398,6 +400,20 @@ class Checker:
                     self.error(label, "is alerting but has no owner")
                 if source and source["status"] != "active":
                     self.error(label, f"is alerting but {source['id']} is {source['status']}")
+
+    def check_stacks(self) -> None:
+        for folder in sorted(p for p in (self.root / "stacks").glob("*") if p.is_dir()):
+            where = f"{folder.relative_to(self.root).as_posix()}/logging-targets.yaml"
+            for target in (self.load(where, "stack-targets") or {}).get("targets") or []:
+                self.check_references([target["log_source"]], self.log_sources, where, "log source")
+            where = f"{folder.relative_to(self.root).as_posix()}/prebuilt-rules.yaml"
+            rules = (self.load(where, "stack-prebuilt-rules") or {}).get("rules") or []
+            self.check_unique(rules, "id", where)
+            for rule in rules:
+                label = f"{where}: {rule['name']}"
+                self.check_references([rule["log_source"]], self.log_sources, label, "log source")
+                if self.documents.get(rule["playbook"], {}).get("type") != "people-playbook":
+                    self.error(label, f"playbook {rule['playbook']} does not exist")
 
     def check_attack_tags(self, path: Path, tags: list[str]) -> None:
         names = [tag.removeprefix("attack.") for tag in tags if tag.startswith("attack.")]

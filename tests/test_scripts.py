@@ -254,6 +254,35 @@ def test_detection_runner_reports_wrong_results(repo):
     assert len(check_rule(rule, repo / "detections/tests")) == 2
 
 
+# Stacks
+
+def write_stack(repo, log_source="LS-001", playbook="PB-001"):
+    write(repo, "stacks/example/logging-targets.yaml", {"targets": [{
+        "log_source": log_source, "step": 1, "use": "detect", "integration": "system", "data_streams": ["security"],
+        "collect": "Everything", "prove_it": "Test it", "watch_out": "Nothing"}]})
+    write(repo, "stacks/example/prebuilt-rules.yaml", {"rules": [{
+        "id": RULE_ID, "name": "Test", "integration": "system", "log_source": "LS-001",
+        "playbook": playbook, "noise": "low"}]})
+
+
+def test_stack_is_valid(repo):
+    write_stack(repo)
+    assert check(repo).errors == []
+
+
+def test_stack_references_must_exist(repo):
+    write_stack(repo, log_source="LS-999", playbook="PB-999")
+    errors = " ".join(check(repo).errors)
+    assert "log source LS-999 does not exist" in errors
+    assert "playbook PB-999 does not exist" in errors
+
+
+def test_stack_mcp_example_is_checked(repo):
+    write_stack(repo)
+    write(repo, "stacks/example/mcp.example.json", '{"mcpServers": {"other": {}}}')
+    assert_error(repo, "other is not in mcp/registry.yaml")
+
+
 # Placeholders and scaffolding
 
 def test_fill_changes_only_known_values(repo):

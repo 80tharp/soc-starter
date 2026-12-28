@@ -1,0 +1,5 @@
+match:
+  - {metadata: {eventType: UserActivityAuditEvent}, event: {UserId: a.example@corp.example, ServiceName: sensor_update_policy, OperationName: update_policy}}
+no_match:
+  - {metadata: {eventType: UserActivityAuditEvent}, event: {UserId: a.example@corp.example, ServiceName: sensor_update_policy, OperationName: reveal_token}}
+  - {metadata: {eventType: UserActivityAuditEvent}, event: {UserId: a.example@corp.example, ServiceName: detections, OperationName: detection_update}}

@@ -1,0 +1,31 @@
+title: Remote Access Tool Started
+id: b6d96034-2957-430a-b433-cbd071e1e82e
+status: experimental
+description: Detects common remote access products. Attackers install them because they are signed and look like IT support. Remove the products that your IT team uses before you deploy this rule.
+references:
+    - https://attack.mitre.org/techniques/T1219/002/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.command-and-control
+    - attack.t1219.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\AnyDesk.exe'
+            - '\TeamViewer.exe'
+            - '\ScreenConnect.ClientService.exe'
+            - '\AteraAgent.exe'
+            - '\SplashtopStreamer.exe'
+            - '\rustdesk.exe'
+            - '\client32.exe'
+            - '\LogMeIn.exe'
+            - '\ROMServer.exe'
+            - '\MeshAgent.exe'
+    condition: selection
+falsepositives:
+    - The remote support product that IT uses, and suppliers with an approved session
+level: medium

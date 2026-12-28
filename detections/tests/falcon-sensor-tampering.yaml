@@ -1,0 +1,8 @@
+match:
+  - {Image: 'C:\Windows\System32\sc.exe', CommandLine: 'sc.exe stop CSFalconService'}
+  - {Image: 'C:\Windows\System32\taskkill.exe', CommandLine: 'taskkill /f /im CSFalconContainer.exe'}
+  - {Image: 'C:\Windows\System32\fltMC.exe', CommandLine: 'fltmc unload csagent'}
+  - {Image: 'C:\Users\a.example\Downloads\CsUninstallTool.exe', CommandLine: 'CsUninstallTool.exe /quiet'}
+no_match:
+  - {Image: 'C:\Windows\System32\sc.exe', CommandLine: 'sc.exe query csagent'}
+  - {Image: 'C:\Windows\System32\sc.exe', CommandLine: 'sc.exe stop Spooler'}

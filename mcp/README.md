@@ -7,7 +7,7 @@
 | [registry.yaml](registry.yaml) | Every server, its status, access, allowed tools, and owner |
 | [approval-checklist.md](approval-checklist.md) | What to check before a server is approved |
 | [servers/](servers/_template.md) | One page per server: setup, tools, failure behavior |
-| [mcp.example.json](mcp.example.json) | Example client configuration without secrets |
+| [mcp.example.json](mcp.example.json) | Example client configuration without secrets. There is one for Elastic and CrowdStrike in [stacks/](../stacks/elastic-crowdstrike/README.md). |
 
 ## Rules
 

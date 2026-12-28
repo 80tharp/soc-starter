@@ -1,0 +1,27 @@
+title: Elastic Detection Rule Disabled or Deleted
+id: 40a6039d-0735-4739-a132-1af1a793dbca
+status: experimental
+description: Detects a Kibana rule that was disabled, deleted, or muted. Someone who controls a Kibana account can do this to blind the SOC. The event also covers rules that are not security rules.
+references:
+    - https://attack.mitre.org/techniques/T1685/
+    - https://www.elastic.co/docs/reference/kibana/kibana-audit-events
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: elastic
+    service: kibana_audit
+    definition: Kibana audit logging must be turned on. It is off by default.
+detection:
+    selection:
+        event.action:
+            - 'rule_disable'
+            - 'rule_delete'
+            - 'rule_mute'
+    condition: selection
+falsepositives:
+    - Tuning by detection engineers. Match the change to a pull request.
+    - Updates of prebuilt rules, which can delete and create rules in bulk
+level: medium

@@ -13,3 +13,12 @@ sources:
   - {id: LS-008, name: Firewall, owner: "{{IT_CONTACT}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 1h, notes: ""}
   - {id: LS-009, name: AI agent and MCP activity, owner: "{{SOC_LEAD}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: Needed before any agent goes active}
   - {id: LS-010, name: Git platform audit log, owner: "{{SOC_LEAD}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: Includes access to this repository}
+  - {id: LS-011, name: EDR alerts, owner: "{{SOC_LEAD}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 7d, notes: "From {{EDR}}. Alerts are rare, so test the connection with a harmless test alert"}
+  - {id: LS-012, name: Endpoint inventory, owner: "{{SOC_LEAD}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: "From {{EDR}}. Shows which machines have no sensor when you compare it with the asset list"}
+  - {id: LS-013, name: EDR console activity, owner: "{{SOC_LEAD}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: "Sign-ins, policy changes, and remote sessions in {{EDR}}"}
+  - {id: LS-014, name: SIEM audit log, owner: "{{SOC_LEAD}}", status: planned, priority: 1, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: "Rule changes, sign-ins, and API keys in {{SIEM}}. Often off by default"}
+  - {id: LS-015, name: Linux sign-ins and commands, owner: "{{IT_CONTACT}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 4h, notes: "Servers that face the internet first"}
+  - {id: LS-016, name: Kubernetes audit log, owner: "{{IT_CONTACT}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 1h, notes: ""}
+  - {id: LS-017, name: Secrets manager and privileged access, owner: "{{IT_CONTACT}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 24h, notes: "From {{SECRETS_MANAGER}}"}
+  - {id: LS-018, name: User and group directory, owner: "{{IT_CONTACT}}", status: planned, priority: 2, retention: "{{LOG_RETENTION}}", silent_after: 2d, notes: "Adds job, manager, and group to every account"}
+  - {id: LS-019, name: Vulnerability findings, owner: "{{IT_CONTACT}}", status: planned, priority: 3, retention: "{{LOG_RETENTION}}", silent_after: 7d, notes: ""}

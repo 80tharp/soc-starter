@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__elastic-agent-builder__platform_core_execute_esql",
+      "mcp__elastic-agent-builder__platform_core_generate_esql",
+      "mcp__elastic-agent-builder__platform_core_get_document_by_id",
+      "mcp__elastic-agent-builder__platform_core_get_index_mapping",
+      "mcp__elastic-agent-builder__platform_core_list_indices",
+      "mcp__elastic-agent-builder__security_alerts",
+      "mcp__crowdstrike-hosted__search_tools",
+      "mcp__falcon-read__falcon_search_detections",
+      "mcp__falcon-read__falcon_get_detection_details",
+      "mcp__falcon-read__falcon_aggregate_detections",
+      "mcp__falcon-read__falcon_search_hosts",
+      "mcp__falcon-read__falcon_get_host_details",
+      "mcp__falcon-read__falcon_search_indicators",
+      "mcp__falcon-read__falcon_search_actors",
+      "mcp__falcon-read__falcon_search_reports"
+    ],
+    "ask": [
+      "mcp__crowdstrike-hosted__execute_tool"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./org-values.yaml)"
+    ]
+  }
+}

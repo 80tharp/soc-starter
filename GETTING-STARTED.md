@@ -36,6 +36,7 @@ On GitHub you can use **Use this template** instead, if your company account can
 3. Preview with `python scripts/placeholders.py fill`, then apply with `python scripts/placeholders.py fill --write`. Values that you leave blank stay as placeholders.
 4. See what is left at any time with `python scripts/placeholders.py list`.
 5. Run `python scripts/validate.py`.
+6. Keep or remove the product setup in [stacks/](stacks/README.md).
 
 ## Lock the repository down
 
@@ -46,7 +47,7 @@ On GitHub you can use **Use this template** instead, if your company account can
 - [ ] CI runners are allowed to download from PyPI and GitHub releases, or the workflow points to your internal mirror.
 - [ ] Audit logs from the Git platform reach your SIEM. This repository is a target too.
 
-If you are not on GitHub, port `.github/workflows/validate.yml` to your CI system. It only runs four commands.
+If you are not on GitHub, port `.github/workflows/validate.yml` to your CI system. It only runs a few commands.
 
 ## Turn templates into real documents
 

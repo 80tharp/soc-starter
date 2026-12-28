@@ -1,0 +1,25 @@
+title: Active Directory Database Copied
+id: b9e8a635-c6e9-4e69-920a-fc16240ca5f8
+status: experimental
+description: Detects ntdsutil creating a full copy of the Active Directory database, which holds the password hashes of every domain account.
+references:
+    - https://attack.mitre.org/techniques/T1003/003/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.credential-access
+    - attack.t1003.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\ntdsutil.exe'
+    selection_ifm:
+        CommandLine|contains:
+            - 'ifm'
+            - 'create full'
+    condition: all of selection_*
+falsepositives:
+    - Building a new domain controller from media. Confirm the change with the directory team.
+level: critical

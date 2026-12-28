@@ -1,0 +1,5 @@
+match:
+  - {event: {action: rule_disable, outcome: unknown}, user: {name: a.example}, kibana: {saved_object: {type: alert}}}
+  - {event: {action: rule_delete, outcome: unknown}, user: {name: a.example}, kibana: {saved_object: {type: alert}}}
+no_match:
+  - {event: {action: rule_find, outcome: success}, user: {name: a.example}, kibana: {saved_object: {type: alert}}}

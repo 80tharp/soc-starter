@@ -4,8 +4,9 @@ Detection rules are code here: written in [Sigma](https://sigmahq.io), reviewed 
 
 | Path | Purpose |
 | --- | --- |
-| [rules/](rules/) | One Sigma rule per file, grouped by `endpoint`, `identity`, and `cloud` |
+| [rules/](rules/) | One Sigma rule per file, grouped by `endpoint`, `identity`, `cloud`, and `platform` (your own security tools) |
 | [tests/](tests/) | Sample events for each rule: some must match, some must not |
+| [pipelines/](pipelines/) | Maps Sigma fields to the fields in your SIEM |
 | [catalog.yaml](catalog.yaml) | Links each rule to its owner, log source, playbook, and state |
 | [log-sources.yaml](log-sources.yaml) | Which logs exist, who owns them, and which are missing |
 
@@ -27,7 +28,15 @@ A rule reaches `alerting` only when it has a passing test, a playbook, an owner,
 3. Add the rule to the catalog.
 4. Run `python scripts/test_detections.py`.
 
-## Deploy to your SIEM
+## Deploy to Elastic or CrowdStrike Falcon
+
+```bash
+python scripts/convert_detections.py   # writes to build/queries/
+```
+
+This uses [pipelines/elastic-crowdstrike.yaml](pipelines/elastic-crowdstrike.yaml), and it says which rules cannot run on which product, and why. When you add a rule for a new log source, add that source to the pipeline. The check fails until you do. See [stacks/elastic-crowdstrike](../stacks/elastic-crowdstrike/README.md) for the rest of the setup.
+
+## Deploy to another SIEM
 
 Sigma rules are converted to your SIEM's query language. Find your backend and install it:
 

@@ -1,0 +1,34 @@
+title: Command Line Cloud Sync Tool Copies Data
+id: 22a4f2c6-bddb-4d0b-a24b-24b8edfee429
+status: experimental
+description: Detects Rclone-style command lines that copy files to a remote target. Ransomware groups often use this tool to steal data before they encrypt it.
+references:
+    - https://attack.mitre.org/techniques/T1567/002/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.exfiltration
+    - attack.t1567.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_name:
+        Image|endswith: '\rclone.exe'
+    selection_command:
+        CommandLine|contains:
+            - ' copy '
+            - ' copyto '
+            - ' sync '
+            - ' move '
+    # Catches a renamed copy of the tool by its own options.
+    selection_renamed_flags:
+        CommandLine|contains:
+            - '--multi-thread-streams'
+            - '--no-check-certificate'
+            - '--drive-chunk-size'
+            - '--transfers'
+    condition: selection_command and (selection_name or selection_renamed_flags)
+falsepositives:
+    - Backup or migration jobs run by IT. Exclude by host, account, and destination together.
+level: high

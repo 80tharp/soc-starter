@@ -1,0 +1,4 @@
+match:
+  - {metadata: {eventType: RemoteResponseSessionStartEvent}, event: {UserName: a.example@corp.example, HostnameField: WKS-0142}}
+no_match:
+  - {metadata: {eventType: RemoteResponseSessionEndEvent}, event: {UserName: a.example@corp.example, HostnameField: WKS-0142}}

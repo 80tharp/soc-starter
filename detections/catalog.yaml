@@ -32,3 +32,69 @@ rules:
     owner: "{{SOC_LEAD}}"
     log_source: LS-005
     playbook: PB-006
+  - rule: endpoint/lsass-memory-dumped-with-comsvcs.yml
+    id: 1c82c69c-6189-4ded-b91c-fb5142cd98f3
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-002
+    playbook: PB-003
+  - rule: endpoint/active-directory-database-copied.yml
+    id: b9e8a635-c6e9-4e69-920a-fc16240ca5f8
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-002
+    playbook: PB-003
+  - rule: endpoint/remote-access-tool-started.yml
+    id: b6d96034-2957-430a-b433-cbd071e1e82e
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-002
+    playbook: PB-003
+  - rule: endpoint/linux-reverse-shell-over-dev-tcp.yml
+    id: 5e44cc90-a011-4adc-a093-5f208f6f168b
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-002
+    playbook: PB-003
+  - rule: endpoint/cloud-sync-tool-copies-data.yml
+    id: 22a4f2c6-bddb-4d0b-a24b-24b8edfee429
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-002
+    playbook: PB-005
+  - rule: endpoint/falcon-sensor-tampering.yml
+    id: ab53025f-8e6c-4653-b96d-7939a407957e
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-002
+    playbook: PB-006
+  - rule: platform/falcon-remote-response-session-started.yml
+    id: a929759c-f32e-418d-adf0-0f92b90cf42e
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-013
+    playbook: PB-006
+  - rule: platform/falcon-sensor-update-policy-changed.yml
+    id: dd49fadf-ae0a-4e75-a9af-495b5c785bf3
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-013
+    playbook: PB-006
+  - rule: platform/falcon-removal-token-revealed.yml
+    id: 7fa3f7a9-c836-45e4-b849-a37377c21b92
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-013
+    playbook: PB-006
+  - rule: platform/elastic-rule-disabled-or-deleted.yml
+    id: 40a6039d-0735-4739-a132-1af1a793dbca
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-014
+    playbook: PB-006
+  - rule: platform/elastic-api-key-created.yml
+    id: 100397a1-6229-44ba-a57f-6691680b8d39
+    state: proposed
+    owner: "{{SOC_LEAD}}"
+    log_source: LS-014
+    playbook: PB-002

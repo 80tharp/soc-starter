@@ -1,0 +1,27 @@
+title: CrowdStrike Falcon Sensor Update Policy Changed
+id: dd49fadf-ae0a-4e75-a9af-495b5c785bf3
+status: experimental
+description: Detects a change made through the sensor update policy service. This service also controls uninstall protection, so a change can prepare for removing the sensor.
+references:
+    - https://attack.mitre.org/techniques/T1685/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: crowdstrike
+    service: event_streams
+    definition: Falcon Event Streams, or the Falcon SIEM Connector
+detection:
+    selection:
+        metadata.eventType: UserActivityAuditEvent
+        event.ServiceName: sensor_update_policy
+    filter_token:
+        # Has its own rule: falcon-removal-token-revealed
+        event.OperationName: reveal_token
+    condition: selection and not filter_token
+falsepositives:
+    - Sensor version rollouts by the endpoint team as part of a recorded change
+    - Automatic housekeeping, such as the removal of duplicate sensors. Exclude it by message text.
+level: medium

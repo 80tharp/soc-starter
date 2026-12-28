@@ -1,0 +1,4 @@
+match:
+  - {event: {action: create_apikey}}
+no_match:
+  - {event: {action: access_granted}, user: {name: a.example}}

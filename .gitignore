@@ -33,6 +33,7 @@ id_ed25519*
 /cases/
 
 # Local tools
+/build/
 .venv/
 __pycache__/
 .pytest_cache/

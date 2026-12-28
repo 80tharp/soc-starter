@@ -1,0 +1,22 @@
+title: CrowdStrike Falcon Remote Response Session Started
+id: a929759c-f32e-418d-adf0-0f92b90cf42e
+status: experimental
+description: Detects a Real Time Response session, which gives an operator a remote shell on an endpoint. Someone who takes over a Falcon account can use it on every machine. Match each session to a case.
+references:
+    - https://attack.mitre.org/techniques/T1651/
+author: SOC starter
+date: 2026-12-27
+tags:
+    - attack.execution
+    - attack.t1651
+logsource:
+    product: crowdstrike
+    service: event_streams
+    definition: Falcon Event Streams, or the Falcon SIEM Connector
+detection:
+    selection:
+        metadata.eventType: RemoteResponseSessionStartEvent
+    condition: selection
+falsepositives:
+    - Responders who work on a case. Compare the user and the host with open cases.
+level: medium
