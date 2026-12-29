@@ -24,7 +24,8 @@ Protect the sensitive data that the SOC collects while it does its work.
 5. Shared intelligence follows its [Traffic Light Protocol](https://www.first.org/tlp/) marking.
 6. Malware samples are kept in password-protected archives in {{EVIDENCE_STORE}} and opened only in an isolated environment.
 7. Files, logs, and indicators from a case are not uploaded to public analysis services unless the incident commander approves it. Uploads can expose data and warn the attacker.
-8. Evidence is deleted on the retention schedule unless {{LEGAL_CONTACT}} places a hold on it.
+8. Evidence is deleted on the retention schedule unless {{LEGAL_CONTACT}} places a hold on it. Some contracts require a hold after an incident, such as the 90 days in [DFARS 252.204-7012](../program/notification-obligations.md#government-contracts-defense-work-and-aviation).
+9. Regulated data, such as controlled unclassified information (CUI) and export-controlled technical data, is stored and processed only in systems approved for it. Logs, alerts, and case notes count as regulated data when they contain it, for example in file names or code. {{EXPORT_CONTACT}} confirms who may see export-controlled data, including suppliers and support staff.
 
 What may go into this repository is listed in [data classification](../docs/data-classification.md).
 

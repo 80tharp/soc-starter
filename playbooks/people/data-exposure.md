@@ -13,7 +13,7 @@ runbooks: [RB-002, RB-003, RB-004]
 
 # Data theft or exposure
 
-> Use this when data may have left {{ORG_NAME}} or become visible to people who should not see it. That includes accidents, such as a public storage bucket.
+> Use this when data may have left {{ORG_NAME}} or become visible to people who should not see it. That includes accidents, such as a public storage bucket. When a staff member is the suspect, use [PB-007](insider-data-theft.md).
 
 ## Decide first
 
@@ -21,6 +21,7 @@ runbooks: [RB-002, RB-003, RB-004]
 | --- | --- |
 | Is the data still exposed right now? | Close the exposure first. Record how it was configured before you change it. |
 | Does it include personal, health, or payment data? | Call {{LEGAL_CONTACT}} and {{PRIVACY_CONTACT}} now. Deadlines may already be running. |
+| Is it export controlled, or controlled by a government contract? | Call {{LEGAL_CONTACT}} and {{EXPORT_CONTACT}} now. Deadlines may already be running. |
 | Is a staff member the suspect? | Limit the case to named people, and call {{HR_CONTACT}} and {{LEGAL_CONTACT}} before you do anything visible |
 
 ## Triage

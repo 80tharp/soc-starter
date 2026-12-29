@@ -25,6 +25,7 @@ Copy this into the pull request that adds or changes a server.
 ## Data
 
 - [ ] We know the most sensitive data it can return, and the agent and model provider are approved for it
+- [ ] If it can return CUI or export-controlled data, {{EXPORT_CONTACT}} approved the server, the model provider, and where both run
 - [ ] We checked every agent that uses it for the risky combination: untrusted content, sensitive data, and a way to send data out
 - [ ] Results are limited to the fields and row counts that the agent needs
 

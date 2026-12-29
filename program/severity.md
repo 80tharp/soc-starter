@@ -15,7 +15,7 @@ Pick the highest level where any statement is true. When you are between two lev
 
 | Level | Any of these is true | Acknowledge | Update stakeholders | Who leads |
 | --- | --- | --- | --- | --- |
-| **SEV1** Critical | Business stopped, ransomware spreading, confirmed large theft of sensitive data, attacker has domain or cloud admin | 15 minutes | Every hour | Incident commander, {{CISO}} informed at once |
+| **SEV1** Critical | Business stopped, ransomware spreading, confirmed large theft of sensitive data, attacker has domain or cloud admin, a product in the field or its control system is in someone else's hands | 15 minutes | Every hour | Incident commander, {{CISO}} informed at once |
 | **SEV2** High | Confirmed compromise of a server or privileged account, sensitive data probably exposed, active attacker | 30 minutes | Every 4 hours | Incident commander |
 | **SEV3** Medium | One endpoint or standard account compromised and contained | 4 hours | Daily | Analyst |
 | **SEV4** Low | Suspicious activity with no confirmed impact, policy violation | 1 business day | On closure | Analyst or agent |

@@ -8,8 +8,9 @@ A placeholder repository for standing up a security operations center (SOC). It 
 
 1. Copy this repo into a private one by following [GETTING-STARTED.md](GETTING-STARTED.md). Do not fork it, because [a fork of a public repository is itself public](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks).
 2. Fill in the placeholders with `python scripts/placeholders.py fill`.
-3. Work through the first-90-days list in [program/roadmap.md](program/roadmap.md).
-4. If you use Elastic or CrowdStrike Falcon, follow [stacks/elastic-crowdstrike](stacks/elastic-crowdstrike/README.md). If not, delete that folder and what it lists under "If you use other tools".
+3. If you are new to the company, find out what is true first. [docs/audit-map.md](docs/audit-map.md) shows which file each answer goes into.
+4. Work through the first-90-days list in [program/roadmap.md](program/roadmap.md).
+5. If you use Elastic or CrowdStrike Falcon, follow [stacks/elastic-crowdstrike](stacks/elastic-crowdstrike/README.md). If not, delete that folder and what it lists under "If you use other tools".
 
 ## What goes where
 

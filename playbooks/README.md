@@ -17,12 +17,14 @@ The two folders work as pairs.
 | Ransomware | [PB-004](people/ransomware.md) | None on purpose. People lead this one. |
 | Data theft or exposure | [PB-005](people/data-exposure.md) | |
 | Logging or security tools tampered with | [PB-006](people/defense-tampering.md) | |
+| Insider data theft | [PB-007](people/insider-data-theft.md) | None on purpose. Few people may read these cases. |
+| Attack on a fielded product | [PB-008](people/attack-on-a-fielded-product.md) | None on purpose. Safety decisions belong to people. |
 
 ## Add one
 
 ```bash
-python scripts/new.py people-playbook "Insider data theft"
-python scripts/new.py agent-playbook "Insider data triage" --parent PB-007
+python scripts/new.py people-playbook "OAuth consent abuse"
+python scripts/new.py agent-playbook "OAuth consent triage" --parent PB-009
 ```
 
 Write the people playbook first and use it in a real case or an exercise. Hand steps to an agent only once you know what good looks like.
