@@ -28,6 +28,7 @@ These need the approval of {{CISO}} or their deputy:
 
 - Taking a system on the critical systems list offline
 - Shutting down a business service
+- Stopping, grounding, or disconnecting a product in the field. This also needs {{PRODUCT_OPS_CONTACT}}, who decides alone when someone could be hurt.
 - Contacting law enforcement, a regulator, or the attacker
 
 > Get this section signed before your first incident. A missing mandate is what slows containment down.
@@ -57,6 +58,8 @@ These need the approval of {{CISO}} or their deputy:
 ## Critical systems
 
 Keep the list in the asset inventory and link to it here. Do not copy it into this repository.
+
+Include the stations and backends that control products in the field, factory equipment, and test equipment. Isolating one of these at the wrong moment can hurt someone.
 
 ## Approval
 

@@ -2,8 +2,8 @@
 """Create a document or skill with the next free ID.
 
 Usage:
-  python scripts/new.py people-playbook "Insider data theft"
-  python scripts/new.py agent-playbook "Insider triage" --parent PB-007 --agent AGT-003
+  python scripts/new.py people-playbook "OAuth consent abuse"
+  python scripts/new.py agent-playbook "OAuth consent triage" --parent PB-009 --agent AGT-003
   python scripts/new.py skill "cloud-log-review"
 
 Types: program, policy, people-playbook, agent-playbook, runbook, hunt, intel, training, skill

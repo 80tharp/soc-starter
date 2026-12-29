@@ -15,6 +15,11 @@ PRIVACY_CONTACT: ""
 COMMS_CONTACT: ""
 HR_CONTACT: ""
 IT_CONTACT: ""
+ENGINEERING_CONTACT: ""  # source code, build systems, design data
+# Leave these blank, and delete the rows that use them, if they do not apply to you.
+FACILITY_SECURITY_CONTACT: ""  # physical security, or the facility security officer (FSO) if you are cleared
+EXPORT_CONTACT: ""       # export control officer
+PRODUCT_OPS_CONTACT: ""  # may stop a product in the field, such as head of flight operations
 SOC_EMAIL: ""
 SOC_CHANNEL: ""          # everyday chat channel
 SOC_PHONE: ""            # on-call number

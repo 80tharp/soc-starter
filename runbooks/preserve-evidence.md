@@ -41,3 +41,4 @@ reversible: null
 
 - The hash in {{EVIDENCE_STORE}} matches the hash in the log
 - The log shows who collected each item, when, and from where
+- {{LEGAL_CONTACT}} has said how long to keep it. [Some contracts set a minimum](../program/notification-obligations.md#government-contracts-defense-work-and-aviation), such as 90 days.

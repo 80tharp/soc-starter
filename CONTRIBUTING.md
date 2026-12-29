@@ -6,7 +6,7 @@
 2. Create new documents with the scaffold, so that the ID and metadata are right:
 
    ```bash
-   python scripts/new.py people-playbook "Insider data theft"
+   python scripts/new.py people-playbook "OAuth consent abuse"
    python scripts/new.py runbook "Revoke OAuth grants"
    python scripts/new.py skill "cloud-log-review"
    ```

@@ -14,6 +14,8 @@ Git keeps everything forever, and copies it to every laptop that clones it. When
 | Logs, packet captures, memory, disk images | **No** | **No** | Evidence store |
 | Malware samples, suspicious emails | **No** | **No** | Evidence store |
 | Live indicators from a case | **No** | **No** | SIEM or intelligence platform |
+| CUI, export-controlled technical data, classified information | **No** | **No** | Only a system approved for it |
+| Filled-in audit or assessment results, findings register | **No** | Link only | Risk register |
 | Reports marked TLP:RED or TLP:AMBER | **No** | **No** | As the source allows |
 | Asset lists, network diagrams, critical systems | **No** | Link only | Asset inventory |
 | Open vulnerabilities and red team findings | **No** | Link only | Vulnerability tool |
